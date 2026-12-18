@@ -1,0 +1,12 @@
+# Main Class
+net.neoforged.fml.startup.Client
+
+# NeoForge Run-Type Program Arguments
+--version
+26.4.1.3-beta
+--assetIndex
+36
+--assetsDir
+/home/noahb/.gradle/caches/neoformruntime/assets
+
+# User Supplied Program Arguments

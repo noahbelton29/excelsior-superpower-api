@@ -1,0 +1,17 @@
+# Main Class
+net.neoforged.fml.startup.DataClient
+
+# NeoForge Run-Type Program Arguments
+--assetIndex
+36
+--assetsDir
+/home/noahb/.gradle/caches/neoformruntime/assets
+
+# User Supplied Program Arguments
+--mod
+excelsior
+--all
+--output
+/home/noahb/Documents/Projects/Mods/excelsior-26.X/neoforge/src/generated/resources
+--existing
+/home/noahb/Documents/Projects/Mods/excelsior-26.X/neoforge/src/main/resources

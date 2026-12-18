@@ -1,0 +1,26 @@
+--------------------------------------------------------------------------------
+
+Command-Line:
+ - /home/noahb/.jdks/temurin-25.0.5/bin/java
+ - -jar
+ - /home/noahb/.gradle/caches/modules-2/files-2.1/net.neoforged.installertools/installertools/4.0.17/d0e22dfef7eb7eeffa20fee4c393b3f7cad0323b/installertools-4.0.17-fatjar.jar
+ - --task
+ - PROCESS_MINECRAFT_JAR
+ - --input
+ - /home/noahb/.gradle/caches/neoformruntime/artifacts/minecraft_26.4.1_client.jar
+ - --input
+ - /home/noahb/.gradle/caches/neoformruntime/artifacts/minecraft_26.4.1_server.jar
+ - --output
+ - ./output.jar
+ - --no-mod-manifest
+ - --no-dist-annotations
+--------------------------------------------------------------------------------
+
+Task: PROCESS_MINECRAFT_JAR
+Using common thread-pool with parallelism 15
+load minecraft_26.4.1_server.jar [343ms]
+load minecraft_26.4.1_client.jar [389ms]
+Merged 33835 entries (15603 client-only, 0 server-only)
+merge jars [9ms]
+write output file [1323ms]
+overall work [1746ms]
