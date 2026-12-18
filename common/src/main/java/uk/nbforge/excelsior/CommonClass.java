@@ -6,6 +6,5 @@ import net.minecraft.world.item.Items;
 
 public class CommonClass {
     public static void init() {
-
     }
 }
