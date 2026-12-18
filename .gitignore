@@ -1,0 +1,32 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea/*
+!.idea/scopes
+
+# gradle
+build
+!**/src/**/build/
+.gradle
+
+# other
+eclipse
+run
+run2
+runs
+runs2
+
+# datagen hash cache
+common/src/generated/resources/.cache
+
+logs/
