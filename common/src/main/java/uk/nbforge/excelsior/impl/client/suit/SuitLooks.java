@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.equipment.ArmorType;
 import uk.nbforge.excelsior.Constants;
 import uk.nbforge.excelsior.api.suit.BodyPart;
-import uk.nbforge.excelsior.api.suit.SkintightSuit;
+import uk.nbforge.excelsior.api.suit.Suit;
 import uk.nbforge.excelsior.api.suit.SuitFile;
 import uk.nbforge.excelsior.api.suit.SuitFilePiece;
 
@@ -26,7 +26,7 @@ public final class SuitLooks implements ResourceManagerReloadListener {
 
     private SuitLooks() {}
 
-    public static SuitPiece piece(SkintightSuit suit, EquipmentSlot slot) {
+    public static SuitPiece piece(Suit suit, EquipmentSlot slot) {
         return INSTANCE.looks.computeIfAbsent(suit.id(), SuitLooks::load).get(slot);
     }
 
@@ -40,7 +40,7 @@ public final class SuitLooks implements ResourceManagerReloadListener {
         SuitFile file = readFile(resources, suitId);
 
         Map<EquipmentSlot, SuitPiece> pieces = new EnumMap<>(EquipmentSlot.class);
-        for (ArmorType type : SkintightSuit.ARMOR_TYPES) {
+        for (ArmorType type : Suit.ARMOR_TYPES) {
             pieces.put(type.getSlot(), new PieceResolver(resources, suitId, file).resolve(type));
         }
         return pieces;

@@ -5,7 +5,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.Map;
 
-public record SuitSet(SkintightSuit suit, Map<ArmorType, Item> pieces) {
+public record SuitSet(Suit suit, Map<ArmorType, Item> pieces) {
     public Item helmet() {
         return get(ArmorType.HELMET);
     }

@@ -12,35 +12,35 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import uk.nbforge.excelsior.impl.client.suit.SkintightAccess;
-import uk.nbforge.excelsior.impl.client.suit.SkintightRenderData;
-import uk.nbforge.excelsior.impl.client.suit.SkintightSuitLayer;
-import uk.nbforge.excelsior.impl.client.suit.SkintightSuitModel;
+import uk.nbforge.excelsior.impl.client.suit.SuitAccess;
+import uk.nbforge.excelsior.impl.client.suit.SuitRenderData;
+import uk.nbforge.excelsior.impl.client.suit.SuitLayer;
+import uk.nbforge.excelsior.impl.client.suit.SuitModel;
 
 @Mixin(AvatarRenderer.class)
-public abstract class AvatarRendererMixin implements SkintightAccess.Renderer {
+public abstract class AvatarRendererMixin implements SuitAccess.Renderer {
     @Unique
-    private @Nullable SkintightSuitModel excelsior$suitModel;
+    private @Nullable SuitModel excelsior$suitModel;
 
     @Override
-    public @Nullable SkintightSuitModel excelsior$getSuitModel() {
+    public @Nullable SuitModel excelsior$getSuitModel() {
         return excelsior$suitModel;
     }
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void excelsior$addSuitLayer(EntityRendererProvider.Context context, boolean slim, CallbackInfo ci) {
         AvatarRenderer<?> self = (AvatarRenderer<?>) (Object) this;
-        ((SkintightAccess.SkinModel) self.getModel()).excelsior$markAsSkinModel();
+        ((SuitAccess.SkinModel) self.getModel()).excelsior$markAsSkinModel();
 
         PlayerModel ownModel = new PlayerModel(context.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim);
-        SkintightSuitModel suitModel = new SkintightSuitModel(ownModel, slim);
+        SuitModel suitModel = new SuitModel(ownModel, slim);
         excelsior$suitModel = suitModel;
-        ((LivingEntityRendererInvoker) self).excelsior$addLayer(new SkintightSuitLayer(self, suitModel));
+        ((LivingEntityRendererInvoker) self).excelsior$addLayer(new SuitLayer(self, suitModel));
     }
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V",
             at = @At("TAIL"))
     private void excelsior$extractSuit(Avatar entity, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
-        ((SkintightAccess.State) state).excelsior$setSuitData(SkintightRenderData.compute(entity, state));
+        ((SuitAccess.State) state).excelsior$setSuitData(SuitRenderData.compute(entity, state));
     }
 }

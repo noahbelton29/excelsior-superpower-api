@@ -6,6 +6,6 @@ public record SuitArmor(int durability, int helmet, int chestplate, int leggings
     public static final SuitArmor DEFAULT = new SuitArmor(10, 1, 2, 2, 1);
 
     public ArmorMaterial material() {
-        return SkintightSuits.material(durability, helmet, chestplate, leggings, boots);
+        return Suits.material(durability, helmet, chestplate, leggings, boots);
     }
 }

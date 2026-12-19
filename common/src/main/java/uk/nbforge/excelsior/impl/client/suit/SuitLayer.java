@@ -15,10 +15,10 @@ import org.jspecify.annotations.Nullable;
 import uk.nbforge.excelsior.api.suit.BodyPart;
 
 // don't switch to translucent, cutout always draws first so the skin would paint over the suit
-public final class SkintightSuitLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
-    private final SkintightSuitModel model;
+public final class SuitLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+    private final SuitModel model;
 
-    public SkintightSuitLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, SkintightSuitModel model) {
+    public SuitLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, SuitModel model) {
         super(parent);
         this.model = model;
     }
@@ -26,7 +26,7 @@ public final class SkintightSuitLayer extends RenderLayer<AvatarRenderState, Pla
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light,
                        AvatarRenderState state, float yRot, float xRot) {
-        SkintightRenderData data = SkintightAccess.data(state);
+        SuitRenderData data = SuitAccess.data(state);
         if (data == null || state.isInvisible) return;
 
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
@@ -38,9 +38,9 @@ public final class SkintightSuitLayer extends RenderLayer<AvatarRenderState, Pla
         }
     }
 
-    public static boolean submitFirstPersonArm(SkintightSuitModel model, PoseStack poseStack, SubmitNodeCollector collector,
+    public static boolean submitFirstPersonArm(SuitModel model, PoseStack poseStack, SubmitNodeCollector collector,
                                                int light, HumanoidArm arm, AvatarRenderState state) {
-        SkintightRenderData data = SkintightAccess.data(state);
+        SuitRenderData data = SuitAccess.data(state);
         if (data == null) return false;
 
         BodyPart armPart = arm == HumanoidArm.RIGHT ? BodyPart.RIGHT_ARM : BodyPart.LEFT_ARM;
@@ -61,7 +61,7 @@ public final class SkintightSuitLayer extends RenderLayer<AvatarRenderState, Pla
     }
 
     private static final class Drawer {
-        private final SkintightSuitModel model;
+        private final SuitModel model;
         private final SubmitNodeCollector collector;
         private final PoseStack poseStack;
         private final AvatarRenderState state;
@@ -71,7 +71,7 @@ public final class SkintightSuitLayer extends RenderLayer<AvatarRenderState, Pla
         private final int outline;
         private int order = 1;
 
-        Drawer(SkintightSuitModel model, SubmitNodeCollector collector, PoseStack poseStack, AvatarRenderState state,
+        Drawer(SuitModel model, SubmitNodeCollector collector, PoseStack poseStack, AvatarRenderState state,
                @Nullable HumanoidArm firstPersonArm, int light, int overlay, int outline) {
             this.model = model;
             this.collector = collector;
@@ -86,7 +86,7 @@ public final class SkintightSuitLayer extends RenderLayer<AvatarRenderState, Pla
         void draw(int mask, Identifier texture) {
             if (mask == 0) return;
 
-            var pass = new SkintightSuitModel.Pass(state, mask, firstPersonArm);
+            var pass = new SuitModel.Pass(state, mask, firstPersonArm);
             collector.order(order++).submitModel(model, pass, poseStack, RenderTypes.entityCutout(texture),
                     light, overlay, -1, null, outline);
         }

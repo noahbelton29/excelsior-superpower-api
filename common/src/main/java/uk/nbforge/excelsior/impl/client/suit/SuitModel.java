@@ -10,7 +10,7 @@ import org.jspecify.annotations.Nullable;
 import uk.nbforge.excelsior.api.suit.BodyPart;
 
 // visibility goes in the Pass, setupAnim runs right before drawing and would wipe anything set on the model
-public final class SkintightSuitModel extends Model<SkintightSuitModel.Pass> {
+public final class SuitModel extends Model<SuitModel.Pass> {
     public record Pass(AvatarRenderState avatar, int mask, @Nullable HumanoidArm firstPersonArm) {}
 
     private static final BodyPart[] PARTS = BodyPart.all();
@@ -18,7 +18,7 @@ public final class SkintightSuitModel extends Model<SkintightSuitModel.Pass> {
     private final PlayerModel player;
     private final boolean slim;
 
-    public SkintightSuitModel(PlayerModel player, boolean slim) {
+    public SuitModel(PlayerModel player, boolean slim) {
         super(player.root(), RenderTypes::entityCutout);
         this.player = player;
         this.slim = slim;

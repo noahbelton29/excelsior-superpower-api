@@ -8,12 +8,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import uk.nbforge.excelsior.api.suit.BodyPart;
-import uk.nbforge.excelsior.impl.client.suit.SkintightAccess;
-import uk.nbforge.excelsior.impl.client.suit.SkintightRenderData;
-import uk.nbforge.excelsior.impl.client.suit.SkintightSuitModel;
+import uk.nbforge.excelsior.impl.client.suit.SuitAccess;
+import uk.nbforge.excelsior.impl.client.suit.SuitRenderData;
+import uk.nbforge.excelsior.impl.client.suit.SuitModel;
 
 @Mixin(PlayerModel.class)
-public class PlayerModelMixin implements SkintightAccess.SkinModel {
+public class PlayerModelMixin implements SuitAccess.SkinModel {
     @Unique
     private boolean excelsior$skinModel;
     @Unique
@@ -36,10 +36,10 @@ public class PlayerModelMixin implements SkintightAccess.SkinModel {
         if (state.isSpectator) return;
         if (state.isInvisible) return;
 
-        SkintightRenderData data = SkintightAccess.data(state);
+        SuitRenderData data = SuitAccess.data(state);
         if (data == null) return;
 
-        SkintightSuitModel.hide(self, data.coveredMask());
+        SuitModel.hide(self, data.coveredMask());
         excelsior$hidHead = BodyPart.HEAD.in(data.coveredMask());
     }
 }

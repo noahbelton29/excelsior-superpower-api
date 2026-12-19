@@ -14,9 +14,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import uk.nbforge.excelsior.impl.client.suit.SkintightAccess;
-import uk.nbforge.excelsior.impl.client.suit.SkintightSuitLayer;
-import uk.nbforge.excelsior.impl.client.suit.SkintightSuitModel;
+import uk.nbforge.excelsior.impl.client.suit.SuitAccess;
+import uk.nbforge.excelsior.impl.client.suit.SuitLayer;
+import uk.nbforge.excelsior.impl.client.suit.SuitModel;
 
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class FirstPersonHandsAndItemsRendererMixin {
@@ -31,10 +31,10 @@ public class FirstPersonHandsAndItemsRendererMixin {
         if (state == null) return;
 
         AvatarRenderer<?> renderer = minecraft.getEntityRenderDispatcher().getRenderer(state);
-        SkintightSuitModel model = ((SkintightAccess.Renderer) renderer).excelsior$getSuitModel();
+        SuitModel model = ((SuitAccess.Renderer) renderer).excelsior$getSuitModel();
         if (model == null) return;
 
-        if (!SkintightSuitLayer.submitFirstPersonArm(model, poseStack, collector, light, arm, state)) return;
+        if (!SuitLayer.submitFirstPersonArm(model, poseStack, collector, light, arm, state)) return;
         ci.cancel();
     }
 }

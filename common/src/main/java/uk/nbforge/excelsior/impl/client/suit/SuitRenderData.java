@@ -5,16 +5,16 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
 import uk.nbforge.excelsior.api.suit.BodyPart;
-import uk.nbforge.excelsior.api.suit.SkintightSuits;
+import uk.nbforge.excelsior.api.suit.Suits;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public record SkintightRenderData(int coveredMask, int underlayMask, List<SuitPiece> pieces) {
+public record SuitRenderData(int coveredMask, int underlayMask, List<SuitPiece> pieces) {
     private static final List<EquipmentSlot> DRAW_ORDER =
             List.of(EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.CHEST, EquipmentSlot.HEAD);
 
-    public static @Nullable SkintightRenderData compute(LivingEntity entity, AvatarRenderState state) {
+    public static @Nullable SuitRenderData compute(LivingEntity entity, AvatarRenderState state) {
         List<SuitPiece> pieces = wornPieces(entity);
         if (pieces.isEmpty()) return null;
 
@@ -28,13 +28,13 @@ public record SkintightRenderData(int coveredMask, int underlayMask, List<SuitPi
             if (needsSkinUnderneath(part, covered, state)) underlay |= part.bit();
         }
 
-        return new SkintightRenderData(covered, underlay, pieces);
+        return new SuitRenderData(covered, underlay, pieces);
     }
 
     private static List<SuitPiece> wornPieces(LivingEntity entity) {
         List<SuitPiece> pieces = new ArrayList<>();
         for (EquipmentSlot slot : DRAW_ORDER) {
-            SkintightSuits.getWornSuit(entity.getItemBySlot(slot), slot)
+            Suits.getWornSuit(entity.getItemBySlot(slot), slot)
                     .ifPresent(suit -> pieces.add(SuitLooks.piece(suit, slot)));
         }
         return pieces;

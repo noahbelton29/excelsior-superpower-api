@@ -20,32 +20,32 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-public final class SkintightSuits {
-    private static final Map<Item, SkintightSuit> BY_ITEM = new ConcurrentHashMap<>();
+public final class Suits {
+    private static final Map<Item, Suit> BY_ITEM = new ConcurrentHashMap<>();
 
-    private SkintightSuits() {}
+    private Suits() {}
 
     public static Map<String, SuitSet> registerAll(String modId) {
         Map<String, SuitSet> sets = new LinkedHashMap<>();
         SuitFiles.readAll(modId).forEach((name, file) -> {
-            SkintightSuit suit = new SkintightSuit(Identifier.fromNamespaceAndPath(modId, name));
+            Suit suit = new Suit(Identifier.fromNamespaceAndPath(modId, name));
             sets.put(name, suit.register(file.armor().material()));
         });
         Constants.LOG.info("Loaded {} suits for {}: {}", sets.size(), modId, sets.keySet());
         return sets;
     }
 
-    public static void bind(Item item, SkintightSuit suit) {
-        SkintightSuit old = BY_ITEM.putIfAbsent(item, suit);
+    public static void bind(Item item, Suit suit) {
+        Suit old = BY_ITEM.putIfAbsent(item, suit);
         if (old == null || old == suit) return;
         throw new IllegalStateException("Item already bound to suit " + old.id());
     }
 
-    public static Optional<SkintightSuit> getSuit(Item item) {
+    public static Optional<Suit> getSuit(Item item) {
         return Optional.ofNullable(BY_ITEM.get(item));
     }
 
-    public static Optional<SkintightSuit> getWornSuit(ItemStack stack, EquipmentSlot slot) {
+    public static Optional<Suit> getWornSuit(ItemStack stack, EquipmentSlot slot) {
         Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
         if (equippable == null || equippable.slot() != slot) return Optional.empty();
 
@@ -58,7 +58,7 @@ public final class SkintightSuits {
                 ArmorType.CHESTPLATE, chestplate,
                 ArmorType.LEGGINGS, leggings,
                 ArmorType.BOOTS, boots);
-        var unusedAsset = ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("excelsior", "skintight"));
+        var unusedAsset = ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("excelsior", "suit"));
         return new ArmorMaterial(durability, defense, 15, SoundEvents.ARMOR_EQUIP_LEATHER,
                 0.0F, 0.0F, ItemTags.REPAIRS_LEATHER_ARMOR, unusedAsset);
     }

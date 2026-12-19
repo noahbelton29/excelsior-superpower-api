@@ -14,7 +14,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-public record SkintightSuit(Identifier id) {
+public record Suit(Identifier id) {
     public static final List<ArmorType> ARMOR_TYPES =
             List.of(ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS);
 
@@ -29,8 +29,8 @@ public record SkintightSuit(Identifier id) {
     }
 
     public Item createPiece(Item.Properties properties, ArmorMaterial material, ArmorType type) {
-        Item item = new Item(SkintightSuits.armorProperties(properties, material, type));
-        SkintightSuits.bind(item, this);
+        Item item = new Item(Suits.armorProperties(properties, material, type));
+        Suits.bind(item, this);
         return item;
     }
 }
